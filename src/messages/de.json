@@ -113,10 +113,22 @@
     "body": "Dieses Konzert existiert nicht oder ist nicht mehr verfügbar."
   },
   "ticket": {
-    "valid": { "heading": "Gültige Eintrittskarte", "body": "Zeigen Sie diesen Code am Eingang vor." },
-    "used": { "heading": "Eintrittskarte bereits verwendet", "body": "Einlass wurde um {time} registriert." },
-    "revoked": { "heading": "Eintrittskarte ungültig", "body": "Diese Eintrittskarte wurde storniert oder erstattet." },
-    "notFound": { "heading": "Eintrittskarte nicht gefunden", "body": "Prüfen Sie die Adresse auf Ihrer Karte oder wenden Sie sich an den Veranstalter." },
+    "valid": {
+      "heading": "Gültige Eintrittskarte",
+      "body": "Zeigen Sie diesen Code am Eingang vor."
+    },
+    "used": {
+      "heading": "Eintrittskarte bereits verwendet",
+      "body": "Einlass wurde um {time} registriert."
+    },
+    "revoked": {
+      "heading": "Eintrittskarte ungültig",
+      "body": "Diese Eintrittskarte wurde storniert oder erstattet."
+    },
+    "notFound": {
+      "heading": "Eintrittskarte nicht gefunden",
+      "body": "Prüfen Sie die Adresse auf Ihrer Karte oder wenden Sie sich an den Veranstalter."
+    },
     "codeLabel": "Ticketcode",
     "concert": "Konzert",
     "venue": "Ort",
@@ -173,6 +185,39 @@
     "refunded": {
       "heading": "Bestellung erstattet",
       "body": "Eine Rückerstattung für diese Bestellung wurde eingeleitet."
+    }
+  },
+  "scan": {
+    "title": "Ticket-Scanner",
+    "pickEvent": "Konzert auswählen",
+    "startCamera": "Scanner starten",
+    "cameraDenied": "Kein Kamerazugriff. Manuelle Eingabe verwenden.",
+    "noCamera": "Keine Kamera gefunden. Manuelle Eingabe verwenden.",
+    "manualPrompt": "Code manuell eingeben",
+    "manualSubmit": "Prüfen",
+    "counter": "Gescannt: {scanned} · Eingelassen: {admitted}",
+    "seeAdmissions": "Einlassübersicht",
+    "state": {
+      "valid": {
+        "heading": "Einlass OK",
+        "body": "Einlassen."
+      },
+      "alreadyUsed": {
+        "heading": "Bereits verwendet",
+        "body": "Gescannt {time} von {by}."
+      },
+      "revoked": {
+        "heading": "Ticket ungültig",
+        "body": "Erstattet oder storniert."
+      },
+      "wrongEvent": {
+        "heading": "Falsches Konzert",
+        "body": "Ticket gilt für: {concert}."
+      },
+      "notFound": {
+        "heading": "Nicht gefunden",
+        "body": "Nochmal versuchen oder Code neben dem QR verwenden."
+      }
     }
   }
 }

@@ -113,10 +113,22 @@
     "body": "This concert does not exist or is no longer available."
   },
   "ticket": {
-    "valid": { "heading": "Valid ticket", "body": "Show this code at the entrance." },
-    "used": { "heading": "Ticket already used", "body": "Entry was recorded at {time}." },
-    "revoked": { "heading": "Ticket not valid", "body": "This ticket has been cancelled or refunded." },
-    "notFound": { "heading": "Ticket not found", "body": "Check the address from your ticket or contact the organiser." },
+    "valid": {
+      "heading": "Valid ticket",
+      "body": "Show this code at the entrance."
+    },
+    "used": {
+      "heading": "Ticket already used",
+      "body": "Entry was recorded at {time}."
+    },
+    "revoked": {
+      "heading": "Ticket not valid",
+      "body": "This ticket has been cancelled or refunded."
+    },
+    "notFound": {
+      "heading": "Ticket not found",
+      "body": "Check the address from your ticket or contact the organiser."
+    },
     "codeLabel": "Ticket code",
     "concert": "Concert",
     "venue": "Venue",
@@ -173,6 +185,39 @@
     "refunded": {
       "heading": "Order refunded",
       "body": "A refund for this order has been initiated."
+    }
+  },
+  "scan": {
+    "title": "Ticket scanner",
+    "pickEvent": "Select a concert",
+    "startCamera": "Start scanner",
+    "cameraDenied": "Camera access denied. Use manual entry.",
+    "noCamera": "No camera found. Use manual entry.",
+    "manualPrompt": "Enter code manually",
+    "manualSubmit": "Check",
+    "counter": "Scanned: {scanned} · Admitted: {admitted}",
+    "seeAdmissions": "See admissions",
+    "state": {
+      "valid": {
+        "heading": "Entry OK",
+        "body": "Let them in."
+      },
+      "alreadyUsed": {
+        "heading": "Already used",
+        "body": "Scanned {time} by {by}."
+      },
+      "revoked": {
+        "heading": "Invalid ticket",
+        "body": "Refunded or cancelled."
+      },
+      "wrongEvent": {
+        "heading": "Wrong concert",
+        "body": "Ticket is for: {concert}."
+      },
+      "notFound": {
+        "heading": "Not found",
+        "body": "Try again or use the code next to the QR."
+      }
     }
   }
 }

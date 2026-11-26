@@ -56,6 +56,8 @@ this table, trust the table.
 | @pdf-lib/fontkit | — | **1.1.1** | Installed in Plan 06 Task 1. Required for embedded TTF fonts. |
 | qrcode | — | **1.5.4** | Installed in Plan 06 Task 1. Pure-JS QR code generation. |
 | @types/qrcode | — | **1.5.6** | Installed in Plan 06 Task 1 (dev). Type declarations for qrcode. |
+| @zxing/browser | — | **0.2.1** | Installed in Plan 07 Task 1. Browser QR decoder for the door scanner. |
+| @zxing/library | — | **0.23.0** | Installed in Plan 07 Task 1. Core zxing library (peer dep of @zxing/browser). |
 
 Three further environment facts worth recording:
 

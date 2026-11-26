@@ -23,6 +23,23 @@ import { db } from '@/lib/server/db'
 import { startSession } from '@/lib/server/auth'
 import { createEventAction } from '@/app/(admin)/admin/events/actions'
 
+/** Retry TRUNCATE on deadlock (40P01) caused by autovacuum after heavy parallel runs. */
+async function truncateAll() {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await db.$executeRawUnsafe(`
+        TRUNCATE TABLE "AuditLog", "TicketType", "EventTranslation", "Event",
+                       "Venue", "AdminSession", "AdminUser" RESTART IDENTITY CASCADE
+      `)
+      return
+    } catch (err: unknown) {
+      const code = (err as { code?: string }).code
+      if (attempt === 2 || code !== '40P01') throw err
+      await new Promise((r) => setTimeout(r, 300 * (attempt + 1)))
+    }
+  }
+}
+
 function form(slug: string, venueId: string): FormData {
   const fd = new FormData()
   fd.set('slug', slug)
@@ -45,10 +62,7 @@ let venueId: string
 
 beforeEach(async () => {
   cookieStore.clear()
-  await db.$executeRawUnsafe(`
-    TRUNCATE TABLE "AuditLog", "TicketType", "EventTranslation", "Event",
-                   "Venue", "AdminSession", "AdminUser" RESTART IDENTITY CASCADE
-  `)
+  await truncateAll()
   const venue = await db.venue.create({
     data: { name: 'V', address: 'A', city: 'C', defaultCapacity: 900 },
   })

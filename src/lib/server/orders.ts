@@ -1,14 +1,16 @@
 import 'server-only'
-import { randomBytes } from 'node:crypto'
 import { Prisma, type PrismaClient } from '@/generated/prisma/client'
 import type Stripe from 'stripe'
 import { checkoutSchema, type CheckoutInput } from '@/lib/shared/checkout'
+import { ticketCode } from '@/lib/shared/ticket-code'
 import { recordAudit } from './audit'
 import { db } from './db'
 import { holdCapacity, InsufficientCapacityError, releaseCapacity } from './holds'
 import { expireOrderWith } from '@/lib/shared/holds-sweep'
 import { generateOrderReference } from './order-reference'
 import { getPublicEvent } from './public-events'
+
+export { ticketCode }
 
 /** 30 minutes, flat across venues — plan/00-decisions.md, settled 30 Aug 2026. */
 export const HOLD_DURATION_MS = 30 * 60 * 1000
@@ -390,36 +392,6 @@ export async function reclaimCapacityForOrder(
 // ---------------------------------------------------------------------------
 // fulfilOrder helpers (internal)
 // ---------------------------------------------------------------------------
-
-/**
- * Generates a 26-character Crockford base32 ticket code from 16 random bytes.
- *
- * Crockford alphabet: 0–9 A–Z excluding I L O U (32 symbols).
- * 16 bytes × 8 bits = 128 bits; ⌈128/5⌉ = 26 characters.
- *
- * 128-bit random Crockford base32 (26 chars). Collision probability at 10M
- * codes is ~1.5 × 10^-26 — negligible, but if `Ticket.code`'s unique
- * constraint ever throws inside `fulfilOrder` the transaction rolls back and
- * Stripe retries, so even then the outcome is a one-second delay, not lost
- * money.
- */
-export function ticketCode(): string {
-  const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
-  const bytes = randomBytes(16)
-  let out = ''
-  let value = 0
-  let bits = 0
-  for (const b of bytes) {
-    value = (value << 8) | b
-    bits += 8
-    while (bits >= 5) {
-      out += alphabet[(value >>> (bits - 5)) & 31]
-      bits -= 5
-    }
-  }
-  if (bits > 0) out += alphabet[(value << (5 - bits)) & 31]
-  return out
-}
 
 /**
  * Two-transaction refund for orders that cannot be fulfilled.

@@ -31,12 +31,25 @@ const SPAWN_TIMEOUT = 30_000
 
 let ticketTypeId: string
 
+async function truncateAll() {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await db.$executeRawUnsafe(`
+        TRUNCATE TABLE "AuditLog", "OrderItem", "Order", "TicketType",
+                       "EventTranslation", "Event", "Venue"
+        RESTART IDENTITY CASCADE
+      `)
+      return
+    } catch (err: unknown) {
+      const code = (err as { code?: string }).code
+      if (attempt === 2 || code !== '40P01') throw err
+      await new Promise((r) => setTimeout(r, 300 * (attempt + 1)))
+    }
+  }
+}
+
 beforeEach(async () => {
-  await db.$executeRawUnsafe(`
-    TRUNCATE TABLE "AuditLog", "OrderItem", "Order", "TicketType",
-                   "EventTranslation", "Event", "Venue"
-    RESTART IDENTITY CASCADE
-  `)
+  await truncateAll()
 
   const venue = await db.venue.create({
     data: { name: 'Verify venue', city: 'C', address: 'A', defaultCapacity: 100 },

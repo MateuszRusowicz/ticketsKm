@@ -1,20 +1,9 @@
 import 'server-only'
 import type { Locale } from '@/lib/shared/locale'
+import { isValidTicketCode } from '@/lib/shared/ticket-code'
 import { db } from './db'
 
-// ---------------------------------------------------------------------------
-// Crockford base32 validation — catches garbage before a DB round-trip
-// ---------------------------------------------------------------------------
-
-const CROCKFORD_RE = /^[0-9ABCDEFGHJKMNPQRSTVWXYZ]{26}$/
-
-/**
- * Returns true when the code looks like a valid 26-character Crockford
- * base32 ticket code. Does not check whether it exists in the DB.
- */
-export function isValidTicketCode(code: string): boolean {
-  return CROCKFORD_RE.test(code)
-}
+export { isValidTicketCode }
 
 // ---------------------------------------------------------------------------
 // Types

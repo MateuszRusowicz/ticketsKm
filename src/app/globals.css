@@ -24,6 +24,11 @@
   --color-border-input: #757575;
   --color-success: #1E6B3A;
   --color-warning: #8A5A00;
+  /* Scanner result banner colours. High-contrast on white and on the coloured
+     background itself (white text on the banner). */
+  --color-scanner-green: #2F8F32;
+  --color-scanner-amber: #F2A900;
+  --color-scanner-red: #CC1216;
   /* Components already reference text-danger / text-error / border-error.
      Until 17 Sep none of these tokens existed, so Tailwind generated nothing
      and every validation message rendered in plain body colour. */

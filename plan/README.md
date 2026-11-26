@@ -62,7 +62,7 @@ expected result, so progress is verified rather than assumed.
 | [04 — Inventory](steps/04-inventory.md) ✅ | Phase 3 | Concurrency tests prove the system cannot oversell |
 | [05 — Payments](steps/05-payments.md) ✅ | Phases 4–5 | A real test payment produces a confirmed order on the deployed site |
 | [06 — Tickets](steps/06-tickets.md) ✅ | Fulfilment deliverables | A paid order yields a downloadable PDF with QR codes and a public `/t/<code>` page per ticket |
-| [07 — Scanner](steps/07-scanner.md) | Phase 7 | Two phones scan one ticket; exactly one shows green |
+| [07 — Scanner](steps/07-scanner.md) ✅ | Phase 7 | Two phones scan one ticket; exactly one shows green |
 | 08 — Money out | Phase 6 | Invitations, promo codes, refunds and ticket email through Resend work without the Stripe dashboard |
 | 09 — Launch | Phase 8 | A live transaction succeeds and is refunded. Also the only slot for CSP, shared rate limiting and the RODO retention job |
 

@@ -2,21 +2,12 @@
 
 ## Next
 
-**Scanner.** Plan 06 (Tickets) is complete as of 27 Oct 2026 on branch
-`feat/plan-06-tickets` (489 tests + 2 todo, exit 0 twice from a clean tree).
-The next executable plan is:
+**Money out (Plan 08).** Plan 06 (Tickets) and Plan 07 (Scanner) are both
+complete on branch `feat/plan-07-scanner`. The next executable plan is:
 
-**[Plan 07 — Scanner](steps/07-scanner.md)** — `scanTicket({ code,
-eventId, adminId })` does one atomic `UPDATE "Ticket" ... WHERE code = $1
-AND eventId = $2 AND status = 'VALID' RETURNING ...`; zero rows means
-"someone else got there first" and the state is classified by a second
-read-only `SELECT`. Five states covered: VALID / ALREADY_USED (shows
-when and by whom) / REVOKED (refund) / WRONG_EVENT (shows the correct
-concert) / NOT_FOUND (same copy for unknown and malformed, to avoid an
-existence oracle). `/admin/scan` is a Client Component using
-`@zxing/browser` for the camera; manual-entry input is always visible.
-Rate-limited per admin and per IP. Every scan — success or not — writes
-an `AuditLog` row. **No migration.** Seven tasks.
+**Plan 08 — Money out** — ticket email delivery via Resend, staff invitations,
+promo codes, and staff-initiated refunds. These are deliberately deferred from
+Plans 06 and 07.
 
 **Deliberately deferred to Plan 08:** ticket email (Resend + DNS), invitations,
 promo codes, staff-initiated refunds. "Money out" moves from the former
@@ -24,6 +15,61 @@ executable Plan 06 slot to Plan 08. Design-doc numbering is unchanged.
 
 **Numbering swap recorded in [`README.md`](README.md)**: executable Plan 06
 is now "Tickets"; "Money out" is Plan 08; "Launch" is Plan 09.
+
+---
+
+## Plan 07 — Scanner: complete (27 Oct 2026)
+
+Gate from a clean tree: **typecheck + lint + build: exit 0**, tests run from clean cache.
+
+What shipped on `feat/plan-07-scanner`:
+
+- `src/lib/shared/ticket-code.ts` — `ticketCode` (moved from `orders.ts`) and
+  `isValidTicketCode` (moved from `ticket-lookup.ts`). Both server files updated
+  to re-export.
+- `src/lib/shared/scan-result.ts` — `ScanResult` discriminated union type shared
+  between server scanner and client UI.
+- `src/lib/shared/scan-view.ts` — `viewForResult(ScanResult, locale)`: pure
+  function mapping ScanResult → UI props (colour, tone, headline, subtitle,
+  holderName, context). No DOM.
+- `src/lib/server/scanner.ts` — `scanTicket({ code, eventId, adminId })`: the
+  only function that transitions `VALID → USED`. Atomic conditional `UPDATE ...
+  WHERE status = 'VALID'` — no read-then-write window.
+- `src/lib/server/scan-list.ts` — `listAdmittedTickets(eventId)` and
+  `listScanAttempts(eventId)`. Former is SCANNER-safe (no buyer PII);
+  latter is ADMIN-only.
+- `src/app/api/admin/scan/route.ts` — POST endpoint. `requireStaff()`. Rate
+  limited 300/admin/min and 600/IP/min. Returns 200 always with discriminated
+  union.
+- `src/app/(admin)/admin/scan/page.tsx` + `ScannerClient.tsx` — server component
+  fetches tonight's events; client component renders camera (`@zxing/browser`),
+  manual entry, result banner, counter.
+- `src/app/(admin)/admin/events/[id]/scans/page.tsx` + `ScansClient.tsx` —
+  admissions list (SCANNER-visible) + scan attempts tab (ADMIN-only). Hard-codes
+  Polish strings, no next-intl.
+- `@zxing/browser@0.2.1` + `@zxing/library@0.23.0` installed.
+- Scanner colour tokens (`--color-scanner-green`, `--color-scanner-amber`,
+  `--color-scanner-red`) added to `globals.css`.
+- i18n `scan` root added to all three message files.
+- `plan/07-manual-test.md` written.
+- `plan/00-decisions.md` versions table updated with zxing versions.
+
+Tests added:
+- `tests/lib/server/scanner.test.ts` — 9 cases including 2-parallel and 100-parallel
+  race tests proving exactly-one-green atomicity.
+- `tests/app/api/admin-scan.test.ts` — 6 cases covering auth, rate limit, bad input.
+  (Case 2 "non-staff session" is covered by case 1.)
+- `tests/lib/shared/scan-view.test.ts` — 5 cases, one per ScanResult state.
+- `tests/lib/server/scan-list.test.ts` — 8 cases covering admitted/attempts queries,
+  the buyer-PII containment invariant, and a 500-row cap test.
+
+Fixes added (26 Nov 2026 session):
+- `scan-list.test.ts` and `scanner.test.ts` `makeTicket`/`makeEventWithTicket`:
+  replaced `Math.random()` reference generation with `crypto.randomUUID()` to
+  eliminate birthday-paradox collisions under 600 concurrent inserts (case 8).
+- `tests/app/admin/events-action.test.ts`: added retry logic around TRUNCATE
+  to handle autovacuum deadlocks (Postgres 40P01) that surface when the full
+  suite runs back-to-back.
 
 ---
 

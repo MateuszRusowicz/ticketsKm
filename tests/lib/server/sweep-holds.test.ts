@@ -6,6 +6,23 @@ import { sweepExpiredHoldsWith, sweepAsyncExpiredHoldsWith, expireOrderWith } fr
 
 let ticketTypeId: string
 
+async function truncateAll() {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await db.$executeRawUnsafe(`
+        TRUNCATE TABLE "AuditLog", "OrderItem", "Order", "TicketType",
+                       "EventTranslation", "Event", "Venue"
+        RESTART IDENTITY CASCADE
+      `)
+      return
+    } catch (err: unknown) {
+      const code = (err as { code?: string }).code
+      if (attempt === 2 || code !== '40P01') throw err
+      await new Promise((r) => setTimeout(r, 300 * (attempt + 1)))
+    }
+  }
+}
+
 async function makeConcert(capacity = 5000) {
   const venue =
     (await db.venue.findFirst({ where: { name: 'Sweep test venue' } })) ??
@@ -71,11 +88,7 @@ async function heldCount(id = ticketTypeId) {
 }
 
 beforeEach(async () => {
-  await db.$executeRawUnsafe(`
-    TRUNCATE TABLE "AuditLog", "OrderItem", "Order", "TicketType",
-                   "EventTranslation", "Event", "Venue"
-    RESTART IDENTITY CASCADE
-  `)
+  await truncateAll()
   await db.$executeRawUnsafe('ALTER SEQUENCE "order_reference_seq" RESTART')
   ticketTypeId = await makeConcert()
 })

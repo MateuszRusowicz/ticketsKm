@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { requireAdmin } from '@/lib/server/auth'
 import { db } from '@/lib/server/db'
@@ -34,7 +35,15 @@ export default async function EditEventPage({ params }: { params: Promise<{ id: 
 
   return (
     <main className="mx-auto max-w-[800px] px-8 py-16">
-      <h1 className="font-serif text-3xl font-bold">Edycja koncertu</h1>
+      <div className="mb-4 flex items-center justify-between">
+        <h1 className="font-serif text-3xl font-bold">Edycja koncertu</h1>
+        <Link
+          href={`/admin/events/${id}/scans`}
+          className="text-sm text-accent underline"
+        >
+          Wejścia i próby
+        </Link>
+      </div>
       <div className="mt-8">
         <EventForm
           action={boundAction}

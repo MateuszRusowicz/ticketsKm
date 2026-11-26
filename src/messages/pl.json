@@ -113,10 +113,22 @@
     "body": "Ten koncert nie istnieje lub nie jest już dostępny."
   },
   "ticket": {
-    "valid": { "heading": "Bilet ważny", "body": "Pokaż ten kod przy wejściu." },
-    "used": { "heading": "Bilet wykorzystany", "body": "Wejście zarejestrowano {time}." },
-    "revoked": { "heading": "Bilet nieważny", "body": "Ten bilet został anulowany lub zwrócony." },
-    "notFound": { "heading": "Nie znaleziono biletu", "body": "Sprawdź adres z biletu lub skontaktuj się z organizatorem." },
+    "valid": {
+      "heading": "Bilet ważny",
+      "body": "Pokaż ten kod przy wejściu."
+    },
+    "used": {
+      "heading": "Bilet wykorzystany",
+      "body": "Wejście zarejestrowano {time}."
+    },
+    "revoked": {
+      "heading": "Bilet nieważny",
+      "body": "Ten bilet został anulowany lub zwrócony."
+    },
+    "notFound": {
+      "heading": "Nie znaleziono biletu",
+      "body": "Sprawdź adres z biletu lub skontaktuj się z organizatorem."
+    },
     "codeLabel": "Kod biletu",
     "concert": "Koncert",
     "venue": "Miejsce",
@@ -173,6 +185,39 @@
     "refunded": {
       "heading": "Zamówienie zwrócone",
       "body": "Zwrot środków za to zamówienie został zainicjowany."
+    }
+  },
+  "scan": {
+    "title": "Skaner biletów",
+    "pickEvent": "Wybierz koncert",
+    "startCamera": "Włącz skaner",
+    "cameraDenied": "Brak dostępu do kamery. Użyj wpisu ręcznego.",
+    "noCamera": "Nie znaleziono kamery. Użyj wpisu ręcznego.",
+    "manualPrompt": "Wpisz kod ręcznie",
+    "manualSubmit": "Sprawdź",
+    "counter": "Zeskanowane: {scanned} · Wpuszczone: {admitted}",
+    "seeAdmissions": "Zobacz wpuszczone",
+    "state": {
+      "valid": {
+        "heading": "Wejście OK",
+        "body": "Wpuść."
+      },
+      "alreadyUsed": {
+        "heading": "Już wykorzystany",
+        "body": "Zeskanowano {time} przez {by}."
+      },
+      "revoked": {
+        "heading": "Bilet nieważny",
+        "body": "Zwrócony lub anulowany."
+      },
+      "wrongEvent": {
+        "heading": "Nie na ten koncert",
+        "body": "Bilet jest na: {concert}."
+      },
+      "notFound": {
+        "heading": "Nie znaleziono",
+        "body": "Spróbuj jeszcze raz lub użyj kodu obok QR."
+      }
     }
   }
 }
